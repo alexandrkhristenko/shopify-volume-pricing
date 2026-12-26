@@ -8,9 +8,17 @@ query Input {
         ... on ProductVariant {
           product {
             id
+            metafield(namespace: "$app", key: "tiers") {
+              jsonValue
+            }
           }
         }
       }
+    }
+  }
+  shop {
+    metafield(namespace: "$app", key: "default_tiers") {
+      jsonValue
     }
   }
   discount {

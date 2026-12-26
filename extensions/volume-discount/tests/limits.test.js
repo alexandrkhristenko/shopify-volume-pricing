@@ -7,19 +7,29 @@ import { buildFunction, getFunctionInfo } from "@shopify/shopify-function-test-h
 // Limits grow in proportion to the number of lines above 200.
 const LINES = 200;
 const MAX_INSTRUCTIONS = 11_000_000;
+const MAX_INPUT_BYTES = 128_000;
 const MAX_OUTPUT_BYTES = 40_000;
+
+// Ten tiers per product. The active percentage takes 20 different values.
+const tiersOf = (index) =>
+  Array.from({ length: 10 }, (_, tier) => ({ min: tier + 2, pct: tier + 1 + (index % 20) / 2 }));
 
 const cart = (count, productOf) => ({
   cart: {
     lines: Array.from({ length: count }, (_, index) => ({
-      id: `gid://shopify/CartLine/${index}`,
+      // Real line IDs are UUIDs and real product IDs have 14 digits.
+      id: `gid://shopify/CartLine/8f14e45f-ceea-467f-9575-${String(index).padStart(12, "0")}`,
       quantity: 10,
       merchandise: {
         __typename: "ProductVariant",
-        product: { id: `gid://shopify/Product/${productOf(index)}` },
+        product: {
+          id: `gid://shopify/Product/${16610380000000 + productOf(index)}`,
+          metafield: { jsonValue: tiersOf(productOf(index)) },
+        },
       },
     })),
   },
+  shop: { metafield: { jsonValue: tiersOf(0) } },
   discount: { discountClasses: ["PRODUCT"] },
 });
 
@@ -54,12 +64,14 @@ describe("Platform limits", () => {
     ["200 lines of one product", 200, () => 1],
     ["500 different products", 500, (index) => index],
   ])("%s", (_, count, productOf) => {
-    const result = run(cart(count, productOf));
+    const input = cart(count, productOf);
+    const result = run(input);
     const scale = count / LINES;
     const [operation] = result.output.operations;
 
     expect(result.success).toBe(true);
-    expect(operation.productDiscountsAdd.candidates[0].targets).toHaveLength(count);
+    expect(operation.productDiscountsAdd.candidates.flatMap(({ targets }) => targets)).toHaveLength(count);
+    expect(JSON.stringify(input).length).toBeLessThan(MAX_INPUT_BYTES * scale);
     expect(result.instructions).toBeLessThan(MAX_INSTRUCTIONS * scale);
     expect(JSON.stringify(result.output).length).toBeLessThan(MAX_OUTPUT_BYTES * scale);
   }, 20000);

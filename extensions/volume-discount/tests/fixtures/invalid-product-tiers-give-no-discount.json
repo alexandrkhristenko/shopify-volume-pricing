@@ -1,0 +1,269 @@
+{
+  "payload": {
+    "export": "cart_lines_discounts_generate_run",
+    "target": "cart.lines.discounts.generate.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/0",
+            "quantity": 60,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/0",
+                "metafield": {
+                  "jsonValue": "x"
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/1",
+            "quantity": 60,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/1",
+                "metafield": {
+                  "jsonValue": {
+                    "min": 10,
+                    "pct": 5
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "quantity": 60,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/2",
+                "metafield": {
+                  "jsonValue": [
+                    {
+                      "min": "10",
+                      "pct": "5"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "quantity": 60,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/3",
+                "metafield": {
+                  "jsonValue": [
+                    {
+                      "min": 10
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/4",
+            "quantity": 60,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/4",
+                "metafield": {
+                  "jsonValue": [
+                    {
+                      "min": 1,
+                      "pct": 5
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/5",
+            "quantity": 60,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/5",
+                "metafield": {
+                  "jsonValue": [
+                    {
+                      "min": 2.5,
+                      "pct": 5
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/6",
+            "quantity": 60,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/6",
+                "metafield": {
+                  "jsonValue": [
+                    {
+                      "min": 10,
+                      "pct": 0
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/7",
+            "quantity": 60,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/7",
+                "metafield": {
+                  "jsonValue": [
+                    {
+                      "min": 10,
+                      "pct": 101
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/8",
+            "quantity": 60,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/8",
+                "metafield": {
+                  "jsonValue": [
+                    {
+                      "min": 10,
+                      "pct": 5
+                    },
+                    {
+                      "min": 10,
+                      "pct": 6
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/9",
+            "quantity": 60,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/9",
+                "metafield": {
+                  "jsonValue": [
+                    {
+                      "min": 10,
+                      "pct": 5
+                    },
+                    null
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/10",
+            "quantity": 60,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/10",
+                "metafield": {
+                  "jsonValue": [
+                    {
+                      "min": 2,
+                      "pct": 5
+                    },
+                    {
+                      "min": 3,
+                      "pct": 5
+                    },
+                    {
+                      "min": 4,
+                      "pct": 5
+                    },
+                    {
+                      "min": 5,
+                      "pct": 5
+                    },
+                    {
+                      "min": 6,
+                      "pct": 5
+                    },
+                    {
+                      "min": 7,
+                      "pct": 5
+                    },
+                    {
+                      "min": 8,
+                      "pct": 5
+                    },
+                    {
+                      "min": 9,
+                      "pct": 5
+                    },
+                    {
+                      "min": 10,
+                      "pct": 5
+                    },
+                    {
+                      "min": 11,
+                      "pct": 5
+                    },
+                    {
+                      "min": 12,
+                      "pct": 5
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "shop": {
+        "metafield": {
+          "jsonValue": [
+            {
+              "min": 50,
+              "pct": 12.5
+            },
+            {
+              "min": 10,
+              "pct": 5
+            }
+          ]
+        }
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT"
+        ]
+      }
+    },
+    "output": {
+      "operations": []
+    }
+  }
+}

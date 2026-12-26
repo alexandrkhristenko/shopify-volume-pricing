@@ -11,7 +11,8 @@
             "merchandise": {
               "__typename": "ProductVariant",
               "product": {
-                "id": "gid://shopify/Product/1"
+                "id": "gid://shopify/Product/1",
+                "metafield": null
               }
             }
           }
@@ -21,6 +22,16 @@
         "discountClasses": [
           "ORDER"
         ]
+      },
+      "shop": {
+        "metafield": {
+          "jsonValue": [
+            {
+              "min": 10,
+              "pct": 10
+            }
+          ]
+        }
       }
     },
     "output": {

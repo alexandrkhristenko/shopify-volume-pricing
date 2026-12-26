@@ -1,13 +1,16 @@
 use super::schema;
+use super::tiers::Tiers;
 use shopify_function::prelude::*;
 use shopify_function::Result;
-use std::collections::BTreeMap;
+use std::collections::HashMap;
 
 use schema::cart_lines_discounts_generate_run::input::cart::lines::Merchandise;
 
-// Fixed tier for the first check on the demo store. Tiers will come from metafields.
-const MIN_QUANTITY: i32 = 10;
-const PERCENTAGE: f64 = 10.0;
+struct ProductGroup<'a> {
+    tiers: Option<&'a Tiers>,
+    quantity: i32,
+    line_ids: Vec<&'a str>,
+}
 
 #[shopify_function]
 fn cart_lines_discounts_generate_run(
@@ -21,47 +24,76 @@ fn cart_lines_discounts_generate_run(
         return Ok(schema::CartLinesDiscountsGenerateRunResult { operations: vec![] });
     }
 
-    // Quantity counts across all variants of one product.
-    let mut quantities: BTreeMap<&str, i32> = BTreeMap::new();
-    let mut lines: Vec<(&str, &str)> = vec![];
+    let default_tiers = input.shop().metafield().map(|m| m.json_value());
+
+    // Quantity counts across all variants of one product. The list keeps cart order,
+    // the map finds a product without comparing it to every other one.
+    let mut groups: Vec<ProductGroup> = vec![];
+    let mut group_index: HashMap<&str, usize> = HashMap::new();
     for line in input.cart().lines().iter() {
-        let product_id = match line.merchandise() {
-            Merchandise::ProductVariant(variant) => variant.product().id().as_str(),
+        let product = match line.merchandise() {
+            Merchandise::ProductVariant(variant) => variant.product(),
             _ => continue,
         };
-        *quantities.entry(product_id).or_insert(0) += *line.quantity();
-        lines.push((product_id, line.id().as_str()));
+        let index = *group_index.entry(product.id().as_str()).or_insert_with(|| {
+            groups.push(ProductGroup {
+                // Product tiers replace the default tiers, even when the list is empty or invalid.
+                tiers: product
+                    .metafield()
+                    .map(|m| m.json_value())
+                    .or(default_tiers),
+                quantity: 0,
+                line_ids: vec![],
+            });
+            groups.len() - 1
+        });
+        let group = &mut groups[index];
+        group.quantity = group.quantity.saturating_add(*line.quantity());
+        group.line_ids.push(line.id().as_str());
     }
 
-    // One candidate holds every line of the tier: this keeps the output small on large carts.
-    let targets: Vec<schema::ProductDiscountCandidateTarget> = lines
-        .into_iter()
-        .filter(|(product_id, _)| quantities[product_id] >= MIN_QUANTITY)
-        .map(|(_, line_id)| {
-            schema::ProductDiscountCandidateTarget::CartLine(schema::CartLineTarget {
-                id: line_id.to_string(),
-                quantity: None,
-            })
-        })
-        .collect();
+    // One candidate per percentage keeps the output small on large carts.
+    let mut discounts: Vec<(f64, Vec<&str>)> = vec![];
+    for group in groups {
+        let Some(tier) = group.tiers.and_then(|tiers| tiers.active(group.quantity)) else {
+            continue;
+        };
+        match discounts.iter_mut().find(|(pct, _)| *pct == tier.pct) {
+            Some((_, line_ids)) => line_ids.extend(group.line_ids),
+            None => discounts.push((tier.pct, group.line_ids)),
+        }
+    }
 
-    if targets.is_empty() {
+    if discounts.is_empty() {
         return Ok(schema::CartLinesDiscountsGenerateRunResult { operations: vec![] });
     }
+
+    let candidates = discounts
+        .into_iter()
+        .map(|(pct, line_ids)| schema::ProductDiscountCandidate {
+            targets: line_ids
+                .into_iter()
+                .map(|id| {
+                    schema::ProductDiscountCandidateTarget::CartLine(schema::CartLineTarget {
+                        id: id.to_string(),
+                        quantity: None,
+                    })
+                })
+                .collect(),
+            message: Some(format!("{pct}% volume discount")),
+            value: schema::ProductDiscountCandidateValue::Percentage(schema::Percentage {
+                value: Decimal(pct),
+            }),
+            associated_discount_code: None,
+            prerequisites: None,
+        })
+        .collect();
 
     Ok(schema::CartLinesDiscountsGenerateRunResult {
         operations: vec![schema::CartOperation::ProductDiscountsAdd(
             schema::ProductDiscountsAddOperation {
                 selection_strategy: schema::ProductDiscountSelectionStrategy::All,
-                candidates: vec![schema::ProductDiscountCandidate {
-                    targets,
-                    message: Some(format!("{PERCENTAGE}% volume discount")),
-                    value: schema::ProductDiscountCandidateValue::Percentage(schema::Percentage {
-                        value: Decimal(PERCENTAGE),
-                    }),
-                    associated_discount_code: None,
-                    prerequisites: None,
-                }],
+                candidates,
             },
         )],
     })

@@ -1,6 +1,6 @@
 # Volume Pricing: spec
 
-Status: draft, waiting for approval.
+Status: approved on 2026-12-26.
 
 ## Goal
 
@@ -26,11 +26,11 @@ A merchant sets quantity tiers. A buyer sees them on the product page and gets t
 | Product tiers | Product | `$app:tiers` | Block on the product page in the admin |
 | Default tiers | Shop | `$app:default_tiers` | App home page |
 
-**Open decision.** The earlier plan kept default tiers in the discount settings. Liquid cannot read discount metafields, so the storefront table would not know them. The proposal is a shop metafield, which both the function and Liquid can read.
+Default tiers live on the shop and not on the discount, because Liquid cannot read discount metafields. The function and the storefront table must read the same tiers.
 
 ## Parts
 
-1. **`volume-discount`**: Discount Function in Rust, target `cart.lines.discounts.generate.run`. Invalid tiers give no discount and never an error.
+1. **`volume-discount`**: Discount Function in Rust, target `cart.lines.discounts.generate.run`. One invalid tier makes the whole list invalid. An invalid list gives no discount and never an error, and an invalid product list does not fall back to the default tiers.
 2. **`product-tiers`**: admin UI extension, a block on the product page.
 3. **`app-home`**: app home page hosted by Shopify. Edits default tiers, and creates the automatic discount if it does not exist.
 4. **`volume-pricing-block`**: theme app extension, an app block for the product page.

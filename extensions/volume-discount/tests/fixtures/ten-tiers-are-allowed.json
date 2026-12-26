@@ -1,0 +1,100 @@
+{
+  "payload": {
+    "export": "cart_lines_discounts_generate_run",
+    "target": "cart.lines.discounts.generate.run",
+    "input": {
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/0",
+            "quantity": 60,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/1",
+                "metafield": {
+                  "jsonValue": [
+                    {
+                      "min": 2,
+                      "pct": 1
+                    },
+                    {
+                      "min": 3,
+                      "pct": 2
+                    },
+                    {
+                      "min": 4,
+                      "pct": 3
+                    },
+                    {
+                      "min": 5,
+                      "pct": 4
+                    },
+                    {
+                      "min": 6,
+                      "pct": 5
+                    },
+                    {
+                      "min": 7,
+                      "pct": 6
+                    },
+                    {
+                      "min": 8,
+                      "pct": 7
+                    },
+                    {
+                      "min": 9,
+                      "pct": 8
+                    },
+                    {
+                      "min": 10,
+                      "pct": 9
+                    },
+                    {
+                      "min": 11,
+                      "pct": 10
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "shop": {
+        "metafield": null
+      },
+      "discount": {
+        "discountClasses": [
+          "PRODUCT"
+        ]
+      }
+    },
+    "output": {
+      "operations": [
+        {
+          "productDiscountsAdd": {
+            "candidates": [
+              {
+                "message": "10% volume discount",
+                "targets": [
+                  {
+                    "cartLine": {
+                      "id": "gid://shopify/CartLine/0"
+                    }
+                  }
+                ],
+                "value": {
+                  "percentage": {
+                    "value": "10.0"
+                  }
+                }
+              }
+            ],
+            "selectionStrategy": "ALL"
+          }
+        }
+      ]
+    }
+  }
+}

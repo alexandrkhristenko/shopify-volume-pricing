@@ -22,3 +22,11 @@ scopes = "write_discounts,write_products"
 
 [auth]
 redirect_urls = [ "https://shopify.dev/apps/default-app-home/api/auth" ]
+
+[product.metafields.app.tiers]
+name = "Volume tiers"
+description = "Quantity tiers of this product. They replace the default tiers"
+type = "json"
+
+  [product.metafields.app.tiers.access]
+  admin = "merchant_read_write"
