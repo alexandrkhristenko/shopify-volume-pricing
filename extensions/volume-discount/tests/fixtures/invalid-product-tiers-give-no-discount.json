@@ -14,7 +14,8 @@
                 "id": "gid://shopify/Product/0",
                 "metafield": {
                   "jsonValue": "x"
-                }
+                },
+                "isGiftCard": false
               }
             }
           },
@@ -30,7 +31,8 @@
                     "min": 10,
                     "pct": 5
                   }
-                }
+                },
+                "isGiftCard": false
               }
             }
           },
@@ -48,7 +50,8 @@
                       "pct": "5"
                     }
                   ]
-                }
+                },
+                "isGiftCard": false
               }
             }
           },
@@ -65,7 +68,8 @@
                       "min": 10
                     }
                   ]
-                }
+                },
+                "isGiftCard": false
               }
             }
           },
@@ -83,7 +87,8 @@
                       "pct": 5
                     }
                   ]
-                }
+                },
+                "isGiftCard": false
               }
             }
           },
@@ -101,7 +106,8 @@
                       "pct": 5
                     }
                   ]
-                }
+                },
+                "isGiftCard": false
               }
             }
           },
@@ -119,7 +125,8 @@
                       "pct": 0
                     }
                   ]
-                }
+                },
+                "isGiftCard": false
               }
             }
           },
@@ -137,7 +144,8 @@
                       "pct": 101
                     }
                   ]
-                }
+                },
+                "isGiftCard": false
               }
             }
           },
@@ -159,7 +167,8 @@
                       "pct": 6
                     }
                   ]
-                }
+                },
+                "isGiftCard": false
               }
             }
           },
@@ -178,7 +187,8 @@
                     },
                     null
                   ]
-                }
+                },
+                "isGiftCard": false
               }
             }
           },
@@ -236,7 +246,8 @@
                       "pct": 5
                     }
                   ]
-                }
+                },
+                "isGiftCard": false
               }
             }
           }

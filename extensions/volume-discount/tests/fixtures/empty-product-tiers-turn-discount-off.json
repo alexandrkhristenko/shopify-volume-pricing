@@ -14,7 +14,8 @@
                 "id": "gid://shopify/Product/1",
                 "metafield": {
                   "jsonValue": []
-                }
+                },
+                "isGiftCard": false
               }
             }
           }

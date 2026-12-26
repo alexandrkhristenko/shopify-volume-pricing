@@ -35,6 +35,9 @@ fn cart_lines_discounts_generate_run(
             Merchandise::ProductVariant(variant) => variant.product(),
             _ => continue,
         };
+        if *product.is_gift_card() {
+            continue;
+        }
         let index = *group_index.entry(product.id().as_str()).or_insert_with(|| {
             groups.push(ProductGroup {
                 // Product tiers replace the default tiers, even when the list is empty or invalid.

@@ -24,6 +24,7 @@ const cart = (count, productOf) => ({
         __typename: "ProductVariant",
         product: {
           id: `gid://shopify/Product/${16610380000000 + productOf(index)}`,
+          isGiftCard: false,
           metafield: { jsonValue: tiersOf(productOf(index)) },
         },
       },

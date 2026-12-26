@@ -8,6 +8,7 @@ query Input {
         ... on ProductVariant {
           product {
             id
+            isGiftCard
             metafield(namespace: "$app", key: "tiers") {
               jsonValue
             }

@@ -1,0 +1,11 @@
+{
+  "volume_tiers": {
+    "quantity": "Quantity",
+    "discount": "Discount",
+    "price_each": "Price each",
+    "from": "{{ count }}+",
+    "unit_price": "Your price: {{ price }} each",
+    "unit_price_in_cart": "Your price: {{ price }} each, with {{ count }} already in your cart",
+    "no_tiers": "No volume tiers apply to this product. Set them in the Volume Pricing app. Gift cards never get a volume discount. Buyers do not see this message."
+  }
+}

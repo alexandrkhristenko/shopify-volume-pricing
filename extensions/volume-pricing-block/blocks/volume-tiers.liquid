@@ -1,0 +1,97 @@
+{%- liquid
+  assign product = block.settings.product
+  assign own_tiers = product.metafields['$app'].tiers
+  if own_tiers == null
+    assign tiers = shop.metafields['$app'].default_tiers.value
+  else
+    assign tiers = own_tiers.value
+  endif
+
+  # Same rules as extensions/volume-discount/src/tiers.rs: one invalid tier makes the list invalid.
+  assign valid = true
+  assign seen = ','
+  assign tier_count = tiers | size
+  if tier_count == 0 or tier_count > 10
+    assign valid = false
+  endif
+  for tier in tiers
+    assign min_json = tier.min | json
+    assign pct_json = tier.pct | json
+    assign min_number = tier.min | times: 1
+    assign pct_number = tier.pct | times: 1
+    assign min_number_json = min_number | json
+    assign pct_number_json = pct_number | json
+    assign min_whole = min_number | floor
+    assign min_key = ',' | append: min_whole | append: ','
+    if min_json != min_number_json or pct_json != pct_number_json
+      assign valid = false
+    elsif min_whole != min_number or min_number < 2 or pct_number <= 0 or pct_number > 100
+      assign valid = false
+    elsif seen contains min_key
+      assign valid = false
+    endif
+    assign seen = seen | append: min_whole | append: ','
+  endfor
+-%}
+
+{%- if product != blank and valid and product.gift_card? == false -%}
+  {%- liquid
+    assign tiers = tiers | sort: 'min'
+    assign variant = product.selected_or_first_available_variant
+    assign heading_id = 'VolumeTiers-' | append: block.id
+  -%}
+  <volume-tiers
+    class="volume-tiers"
+    data-product-id="{{ product.id }}"
+    data-variant-id="{{ variant.id }}"
+    data-money-format="{{ shop.money_format | escape }}"
+    data-cart-url="{{ routes.cart_url }}"
+    data-text-price="{{ 'volume_tiers.unit_price' | t: price: '[price]' | escape }}"
+    data-text-price-in-cart="{{ 'volume_tiers.unit_price_in_cart' | t: price: '[price]', count: '[count]' | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    <script type="application/json" data-prices>
+      { {%- for item in product.variants -%}"{{ item.id }}": {{ item.price }}{% unless forloop.last %},{% endunless %}{%- endfor -%} }
+    </script>
+    <table class="volume-tiers__table" aria-labelledby="{{ heading_id }}">
+      <caption id="{{ heading_id }}" class="volume-tiers__heading">{{ block.settings.heading | escape }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'volume_tiers.quantity' | t }}</th>
+          <th scope="col">{{ 'volume_tiers.discount' | t }}</th>
+          <th scope="col">{{ 'volume_tiers.price_each' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for tier in tiers -%}
+          {%- liquid
+            assign saving = variant.price | times: tier.pct | divided_by: 100.0 | floor
+            assign unit_price = variant.price | minus: saving
+          -%}
+          <tr data-min="{{ tier.min }}" data-pct="{{ tier.pct }}">
+            <th scope="row">{{ 'volume_tiers.from' | t: count: tier.min }}</th>
+            <td>−{{ tier.pct }}%</td>
+            <td data-price>{{ unit_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+    <p class="volume-tiers__status" role="status" data-status></p>
+  </volume-tiers>
+  <script type="module" src="{{ 'volume-tiers.js' | asset_url }}"></script>
+{%- elsif request.design_mode -%}
+  <p>{{ 'volume_tiers.no_tiers' | t }}</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Volume tiers",
+  "target": "section",
+  "stylesheet": "volume-tiers.css",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "autofill": true },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Buy more, save more" }
+  ]
+}
+{% endschema %}

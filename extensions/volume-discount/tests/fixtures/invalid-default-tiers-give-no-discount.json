@@ -12,7 +12,8 @@
               "__typename": "ProductVariant",
               "product": {
                 "id": "gid://shopify/Product/1",
-                "metafield": null
+                "metafield": null,
+                "isGiftCard": false
               }
             }
           },
@@ -30,7 +31,8 @@
                       "pct": 100
                     }
                   ]
-                }
+                },
+                "isGiftCard": false
               }
             }
           }
