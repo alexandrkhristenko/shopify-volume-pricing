@@ -34,3 +34,5 @@ shared/types/graphql
 *.njsproj
 *.sln
 *.sw?
+# Written by Shopify CLI on every build
+extensions/*/manifest.json

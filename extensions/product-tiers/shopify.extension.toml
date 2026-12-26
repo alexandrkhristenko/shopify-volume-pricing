@@ -1,0 +1,12 @@
+api_version = "2026-07"
+
+[[extensions]]
+name = "t:name"
+handle = "product-tiers"
+type = "ui_extension"
+uid = "ecdcc526-4ac2-63df-fefe-d089ce643c00c07c74df"
+
+# Only 1 target can be specified for each Admin block extension
+[[extensions.targeting]]
+module = "./src/BlockExtension.jsx"
+target = "admin.product-details.block.render"

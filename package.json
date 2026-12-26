@@ -11,7 +11,9 @@
     "dev": "shopify app dev",
     "info": "shopify app info",
     "generate": "shopify app generate",
-    "deploy": "shopify app deploy"
+    "deploy": "shopify app deploy",
+    "test": "vitest run --dir tests && npm test --workspace volume-discount -- --run",
+    "typecheck": "tsc -p extensions/product-tiers && tsc -p extensions/app-home"
   },
   "dependencies": {
     "@shopify/cli": "4.9.4"
@@ -23,5 +25,9 @@
     "node": "^22.20.0 || >=24.5.0"
   },
   "author": "Oleksandr Khrystenko",
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
 }
