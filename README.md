@@ -61,7 +61,11 @@ You need:
 git clone https://github.com/alexandrkhristenko/shopify-volume-pricing.git
 cd shopify-volume-pricing
 npm install
-npm run shopify -- app config link   # create your own app
+```
+
+Create an app in the [Dev Dashboard](https://dev.shopify.com/dashboard) and put its client ID in `client_id` in `shopify.app.toml`. Do not use `shopify app config link`: it removes settings that this app needs from the file.
+
+```sh
 npm run dev
 ```
 
