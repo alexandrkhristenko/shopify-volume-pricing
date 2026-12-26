@@ -18,6 +18,7 @@ A merchant sets quantity tiers. A buyer sees them on the product page and gets t
 - Quantity adds up across all variants and cart lines of one product, never across products.
 - Product tiers fully replace the default tiers. An empty list on a product means no volume discount for it.
 - Tiers are the same for every customer.
+- Gift cards never get a volume discount.
 
 ## Where tiers live
 

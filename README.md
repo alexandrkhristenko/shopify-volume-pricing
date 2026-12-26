@@ -1,24 +1,94 @@
 # Volume Pricing
 
-A Shopify app that gives quantity discounts per product. Work in progress.
+[![CI](https://github.com/alexandrkhristenko/shopify-volume-pricing/actions/workflows/ci.yml/badge.svg)](https://github.com/alexandrkhristenko/shopify-volume-pricing/actions/workflows/ci.yml)
 
-- [Spec](docs/SPEC.md)
-- [Research](docs/RESEARCH.md)
+A Shopify app for quantity discounts: buy more of one product, pay less for each unit. It has no server and no database. Everything runs on Shopify.
 
-## Parts
+![Product page with a tier table. The active tier and the unit price change with the quantity and the variant.](docs/images/storefront.gif)
 
-- `extensions/volume-discount`: Discount Function in Rust
-- `extensions/product-tiers`: tiers of one product, a block on the product page in the admin
-- `extensions/app-home`: default tiers and the discount, the main page of the app
-- `extensions/volume-pricing-block`: tier table for the product page of the store, a theme app block
-- `shared`: code used by both admin extensions
+The table counts the units that are already in the cart. The cart and the checkout charge the price that the table shows:
+
+<img src="docs/images/checkout.png" width="446" alt="Checkout with 6 units, a 20% volume discount and the total of 119.76 zł">
+
+## How it works
+
+```mermaid
+flowchart LR
+  home[App home page] -->|default tiers| shop[(Shop metafield)]
+  block[Block on the product page in the admin] -->|product tiers| product[(Product metafield)]
+  shop --> function[Discount Function]
+  product --> function
+  shop --> table[Tier table in the theme]
+  product --> table
+  function --> cart[Cart and checkout]
+```
+
+| Part | What it does | Built with |
+| --- | --- | --- |
+| [`volume-discount`](extensions/volume-discount) | Calculates the discount in the cart and at checkout | Shopify Functions, Rust |
+| [`app-home`](extensions/app-home) | Edits the default tiers and creates the discount | Admin UI extension, Preact |
+| [`product-tiers`](extensions/product-tiers) | Edits the tiers of one product | Admin UI extension, Preact |
+| [`volume-pricing-block`](extensions/volume-pricing-block) | Shows the tiers and the unit price to buyers | Theme app extension, Liquid, plain JavaScript |
+
+### Default tiers
+
+![App home page with an active discount and three default tiers](docs/images/app-home.png)
+
+### Tiers of one product
+
+A product can use the default tiers, its own tiers, or no volume discount.
+
+![Block on the product page in the admin with two tiers](docs/images/product-tiers.png)
+
+## Decisions
+
+- **One source of tiers.** The function and the theme read the same metafields. Default tiers live on the shop, because Liquid cannot read the metafields of a discount.
+- **Invalid tiers never break a cart.** If one tier in a list is invalid, the function ignores the whole list and gives no discount.
+- **Large carts stay within the platform limits.** The first version used about twice the allowed instructions on a cart with 500 lines. The function now groups lines in one pass, and tests check the limits with 200 and 500 lines.
+- **The table does not depend on one theme.** It reads the standard product form, not the events of a theme. It was checked in Horizon and Dawn.
+
+The [spec](docs/SPEC.md) has the full rules, and the [research](docs/RESEARCH.md) compares the ways to build this on Shopify.
+
+## Run it
+
+You need:
+
+- Node.js 24.5 or later, or 22.20 or later in version 22
+- Rust with the `wasm32-unknown-unknown` target
+- a Shopify development store
+
+```sh
+git clone https://github.com/alexandrkhristenko/shopify-volume-pricing.git
+cd shopify-volume-pricing
+npm install
+npm run shopify -- app config link   # create your own app
+npm run dev
+```
+
+Then, in the admin of your store:
+
+1. Open **Volume Pricing**, set the default tiers and click **Create discount**.
+2. Open a product and add the **Volume tiers** block to set tiers for that product.
+3. Open the theme editor and add the **Volume tiers** block to the product template.
 
 ## Test
 
-Requires Node.js 22.20 or later, Rust with the `wasm32-unknown-unknown` target, and Shopify CLI.
-
 ```sh
-npm install
-npm run typecheck
 npm test
+npm run typecheck
+npm run theme-check
 ```
+
+The tests need no Shopify account. They run the compiled function on carts with known results, and check the tier rules and the price calculation. CI runs all of this, `cargo fmt` and `clippy` on every push to `main` and every pull request.
+
+## Limitations
+
+- Discounts are percentages only. There are no fixed prices.
+- Tiers are the same for every customer.
+- Gift cards never get a volume discount.
+- The table does not know whether the discount is active. If you pause the discount, remove the block too.
+- Custom apps that contain Functions work only on Shopify Plus and development stores. Apps from the Shopify App Store work on any plan.
+
+## License
+
+[MIT](LICENSE)
