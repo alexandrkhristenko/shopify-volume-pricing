@@ -1,6 +1,6 @@
 # Volume Pricing: spec
 
-Status: approved on 2026-12-26.
+Status: built. Approved on 2026-12-26.
 
 ## Goal
 
@@ -48,11 +48,11 @@ One automatic discount of class `PRODUCT`. By default it combines with order and
 - Supported themes: Dawn and Horizon.
 - Without JavaScript the table still shows.
 
-## Limitations to state in the README
+## Limitations
 
 - The block cannot tell whether the discount is active. If the merchant pauses the discount, they also remove the block.
 - No customer-specific tiers, no fixed prices.
-- Custom distribution needs Shopify Plus.
+- As a custom app, it needs Shopify Plus or a development store.
 
 ## Tests
 
@@ -60,10 +60,3 @@ One automatic discount of class `PRODUCT`. By default it combines with order and
 - Block: unit tests for tier choice and price calculation.
 - One end-to-end check on the demo store: table, cart and checkout show the same price.
 - CI runs lint, function build and all tests except the demo store check.
-
-## Order of work
-
-1. Function reads tiers from metafields.
-2. Product block and app home page.
-3. Storefront block.
-4. CI, README, screenshots and video.

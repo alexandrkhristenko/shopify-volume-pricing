@@ -16,11 +16,11 @@ Checked against shopify.dev and a dev store on 2026-12-26, except the items unde
 
 | Constraint | Consequence |
 | --- | --- |
-| Custom apps with Functions run only on Shopify Plus. Public App Store apps run on any plan | The demo runs on a development store. The README states the plan requirements |
+| Custom apps with Functions run only on Shopify Plus. Public App Store apps run on any plan | The demo runs on a development store |
 | A store can activate at most 25 discount functions | One discount covers the whole store, not one discount per product |
 | Functions have no network access | All configuration comes from metafields in the input query |
 | 11 million instructions, 128 kB of input and 40 kB of output for up to 200 cart lines, growing in proportion above that | Rust, a small input query, compact JSON tiers, one discount candidate per tier. `tests/limits.test.js` checks it |
-| Liquid cannot read a discount's metafields | Default tiers cannot live only on the discount: see SPEC.md |
+| Liquid cannot read a discount's metafields | Default tiers cannot live only on the discount: see the [spec](SPEC.md#where-tiers-live) |
 
 ## Verified on the demo store
 

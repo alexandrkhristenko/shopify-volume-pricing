@@ -63,7 +63,7 @@ cd shopify-volume-pricing
 npm install
 ```
 
-Create an app in the [Dev Dashboard](https://dev.shopify.com/dashboard) and put its client ID in `client_id` in `shopify.app.toml`. Do not use `shopify app config link`: it removes settings that this app needs from the file.
+Create an app in the [Dev Dashboard](https://dev.shopify.com/dashboard) and put its client ID in `client_id` in `shopify.app.toml`. Do not use `shopify app config link`: it can remove settings that this app needs from the file.
 
 ```sh
 npm run dev
