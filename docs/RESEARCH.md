@@ -33,7 +33,10 @@ A function with a fixed tier of 10% from 10 units, on a product with two variant
 
 Checkout shows the same total and the same discount on both lines.
 
+A subscription with 15% off, next to 3 units of another variant: the table shows 19.09 PLN instead of 21.21 PLN, and the cart charges 19.09 PLN. Checked on 2026-12-30.
+
 ## Not verified
 
-- Behavior in POS, draft orders and subscriptions.
+- Behavior in POS and draft orders, and in later orders of a subscription.
+- Rounding in currencies without decimals, such as yen.
 - Product feeds and structured data: they are expected to show the base price.

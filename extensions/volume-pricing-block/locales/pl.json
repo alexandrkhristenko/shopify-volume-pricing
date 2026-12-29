@@ -1,0 +1,11 @@
+{
+  "volume_tiers": {
+    "quantity": "Ilość",
+    "discount": "Rabat",
+    "price_each": "Cena za sztukę",
+    "from": "od {{ count }}",
+    "unit_price": "Twoja cena: {{ price }} za sztukę",
+    "unit_price_in_cart": "Twoja cena: {{ price }} za sztukę, razem z tym, co jest już w koszyku ({{ count }})",
+    "no_tiers": "Ten produkt nie ma progów ilościowych. Ustaw je w aplikacji Volume Pricing. Karty podarunkowe nigdy nie mają rabatu ilościowego. Klienci nie widzą tej wiadomości."
+  }
+}

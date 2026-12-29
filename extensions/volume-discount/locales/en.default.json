@@ -1,4 +1,4 @@
 {
-  "name": "volume-discount",
-  "description": "volume-discount"
+  "name": "Volume discount",
+  "description": "Gives a percentage off when a cart has enough units of one product"
 }

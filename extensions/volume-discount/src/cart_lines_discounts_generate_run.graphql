@@ -22,6 +22,11 @@ query Input {
       jsonValue
     }
   }
+  localization {
+    language {
+      isoCode
+    }
+  }
   discount {
     discountClasses
   }

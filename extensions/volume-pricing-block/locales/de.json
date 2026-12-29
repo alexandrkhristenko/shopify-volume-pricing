@@ -1,0 +1,11 @@
+{
+  "volume_tiers": {
+    "quantity": "Menge",
+    "discount": "Rabatt",
+    "price_each": "Stückpreis",
+    "from": "ab {{ count }}",
+    "unit_price": "Ihr Preis: {{ price }} pro Stück",
+    "unit_price_in_cart": "Ihr Preis: {{ price }} pro Stück, mit {{ count }} bereits im Warenkorb",
+    "no_tiers": "Für dieses Produkt gelten keine Mengenrabatte. Legen Sie sie in der App Volume Pricing fest. Geschenkkarten erhalten nie einen Mengenrabatt. Kunden sehen diese Nachricht nicht."
+  }
+}

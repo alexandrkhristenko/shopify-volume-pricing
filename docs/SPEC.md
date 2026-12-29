@@ -57,6 +57,6 @@ One automatic discount of class `PRODUCT`. By default it combines with order and
 ## Tests
 
 - Function: platform limits on carts with 200 and 500 lines, and fixtures for tier edges, variants, several products, product tiers over default tiers, empty and invalid tiers.
-- Block: unit tests for tier choice and price calculation.
+- Block: unit tests for tier choice and price calculation, and tests of the rendered block in a simulated page. The invalid lists of the function fixtures run through Liquid and JavaScript too.
 - One end-to-end check on the demo store: table, cart and checkout show the same price.
 - CI runs lint, function build and all tests except the demo store check.

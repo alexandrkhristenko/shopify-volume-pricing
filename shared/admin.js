@@ -4,7 +4,7 @@
  * @param {Record<string, unknown>} [variables]
  */
 export async function adminRequest(query, variables) {
-  const response = await fetch('shopify:admin/api/2026-07/graphql.json', {
+  const response = await fetch('shopify:admin/api/2026-10/graphql.json', {
     method: 'POST',
     body: JSON.stringify({query, variables}),
   });

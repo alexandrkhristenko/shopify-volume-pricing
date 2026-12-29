@@ -20,6 +20,11 @@
             }
           ]
         }
+      },
+      "localization": {
+        "language": {
+          "isoCode": "EN"
+        }
       }
     },
     "output": {

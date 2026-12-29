@@ -21,7 +21,7 @@ export function TierEditor({rows, errors, disabled, onChange}) {
       {rows.map((row, index) => (
         <s-grid key={index} gridTemplateColumns="1fr 1fr auto" gap="base" alignItems="end">
           <s-number-field
-            label="Minimum quantity"
+            label={index === 0 ? 'Minimum quantity' : `Minimum quantity, tier ${index + 1}`}
             labelAccessibilityVisibility={labels(index)}
             min={2}
             step={1}
@@ -32,7 +32,7 @@ export function TierEditor({rows, errors, disabled, onChange}) {
             onInput={(event) => update(index, {min: event.currentTarget.value})}
           />
           <s-number-field
-            label="Discount"
+            label={index === 0 ? 'Discount' : `Discount, tier ${index + 1}`}
             labelAccessibilityVisibility={labels(index)}
             suffix="%"
             min={0}

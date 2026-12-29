@@ -3,7 +3,7 @@ import fs from "fs";
 import { describe, beforeAll, test, expect } from "vitest";
 import { buildFunction, getFunctionInfo, loadSchema, loadInputQuery, loadFixture, validateTestAssets, runFunction } from "@shopify/shopify-function-test-helpers";
 
-describe("Default Integration Test", () => {
+describe("Carts with known results", () => {
   let schema;
   let functionDir;
   let functionInfo;

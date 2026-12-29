@@ -250,6 +250,43 @@
                 "isGiftCard": false
               }
             }
+          },
+          {
+            "id": "gid://shopify/CartLine/11",
+            "quantity": 60,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/12",
+                "metafield": {
+                  "jsonValue": [
+                    {
+                      "min": 3,
+                      "pct": 10
+                    },
+                    {
+                      "min": 3000000000,
+                      "pct": 20
+                    }
+                  ]
+                },
+                "isGiftCard": false
+              }
+            }
+          },
+          {
+            "id": "gid://shopify/CartLine/12",
+            "quantity": 60,
+            "merchandise": {
+              "__typename": "ProductVariant",
+              "product": {
+                "id": "gid://shopify/Product/13",
+                "metafield": {
+                  "jsonValue": 5
+                },
+                "isGiftCard": false
+              }
+            }
           }
         ]
       },
@@ -271,6 +308,11 @@
         "discountClasses": [
           "PRODUCT"
         ]
+      },
+      "localization": {
+        "language": {
+          "isoCode": "EN"
+        }
       }
     },
     "output": {

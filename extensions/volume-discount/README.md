@@ -1,16 +1,17 @@
-# Shopify Function development with Rust
+# Volume discount
 
-## Dependencies
+A [Shopify Function](https://shopify.dev/docs/apps/build/functions) in Rust that calculates the discount in the cart and at checkout.
 
-- [Install Rust](https://www.rust-lang.org/tools/install)
-  - On Windows, Rust requires the [Microsoft C++ Build Tools](https://docs.microsoft.com/en-us/windows/dev-environment/rust/setup). Be sure to select the _Desktop development with C++_ workload when installing them.
+**Input:** the lines of the cart, the tiers of each product, the default tiers of the shop, and the language of the buyer. See the [query](src/cart_lines_discounts_generate_run.graphql).
 
-## Building the function
+**Output:** one discount for each percentage, with all the lines that get it.
 
-You can build this individual function using `cargo build`.
+Rules:
 
-```shell
-cargo build --target=wasm32-unknown-unknown --release
-```
+- The quantity adds up across all variants of one product.
+- The highest tier that the quantity reaches applies.
+- Tiers of a product replace the default tiers. An empty list turns the discount off for this product.
+- One invalid tier makes the whole list invalid, and an invalid list gives no discount.
+- Gift cards never get a discount.
 
-The Shopify CLI `build` command will also execute this, based on the configuration in `shopify.extension.toml`.
+`npm test` builds the function and runs it on the carts in [`tests/fixtures`](tests/fixtures). It also checks the [limits of the platform](https://shopify.dev/docs/api/functions/latest#resource-limits) with 200 and 500 lines.

@@ -6,6 +6,16 @@ use std::collections::HashMap;
 
 use schema::cart_lines_discounts_generate_run::input::cart::lines::Merchandise;
 
+/// The text that the buyer sees next to the discount.
+fn message(pct: f64, language: &str) -> String {
+    let with_comma = || pct.to_string().replace('.', ",");
+    match language {
+        "PL" => format!("Rabat ilościowy {}%", with_comma()),
+        "DE" => format!("{} % Mengenrabatt", with_comma()),
+        _ => format!("{pct}% volume discount"),
+    }
+}
+
 struct ProductGroup<'a> {
     tiers: Option<&'a Tiers>,
     quantity: i32,
@@ -24,6 +34,7 @@ fn cart_lines_discounts_generate_run(
         return Ok(schema::CartLinesDiscountsGenerateRunResult { operations: vec![] });
     }
 
+    let language = input.localization().language().iso_code();
     let default_tiers = input.shop().metafield().map(|m| m.json_value());
 
     // Quantity counts across all variants of one product. The list keeps cart order,
@@ -83,7 +94,7 @@ fn cart_lines_discounts_generate_run(
                     })
                 })
                 .collect(),
-            message: Some(format!("{pct}% volume discount")),
+            message: Some(message(pct, language)),
             value: schema::ProductDiscountCandidateValue::Percentage(schema::Percentage {
                 value: Decimal(pct),
             }),

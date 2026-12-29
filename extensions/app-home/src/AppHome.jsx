@@ -32,16 +32,20 @@ async function load() {
     .map((/** @type {any} */ node) => node.discount)
     .filter((/** @type {any} */ discount) => discount.appDiscountType?.appKey === apiKey);
   return {
+    apiKey,
     shopId: data.shop.id,
     ...parseStored(data.shop.metafield?.value),
     discount: discounts.find(({status}) => status === 'ACTIVE') ?? discounts[0] ?? null,
   };
 }
 
-const createDiscount = () =>
-  adminRequest(
+async function createDiscount() {
+  const {discountAutomaticAppCreate: created} = await adminRequest(
     `mutation CreateDiscount($discount: DiscountAutomaticAppInput!) {
-      discountAutomaticAppCreate(automaticAppDiscount: $discount) { userErrors { message } }
+      discountAutomaticAppCreate(automaticAppDiscount: $discount) {
+        automaticAppDiscount { title status }
+        userErrors { message }
+      }
     }`,
     {
       discount: {
@@ -53,6 +57,12 @@ const createDiscount = () =>
       },
     },
   );
+  return created.automaticAppDiscount;
+}
+
+/** Opens the theme editor with the block already added to the main section of the product page. */
+const blockLink = (/** @type {string} */ apiKey) =>
+  `shopify://admin/themes/current/editor?template=product&addAppBlockId=${apiKey}/volume-tiers&target=mainSection`;
 
 function AppHome() {
   const [store, setStore] = useState(/** @type {Awaited<ReturnType<typeof load>> | null} */ (null));
@@ -98,10 +108,10 @@ function AppHome() {
   async function turnOn() {
     setSaving('discount');
     try {
-      await createDiscount();
-      const {discount} = await load();
+      // Somebody can have created it in another tab. A second one would only confuse the merchant.
+      const discount = (await load()).discount ?? (await createDiscount());
       setStore((current) => current && {...current, discount});
-      setNotice({tone: 'success', text: 'Volume discount created.'});
+      setNotice({tone: 'success', text: 'The volume discount exists.'});
     } catch (error) {
       fail(error);
     }
@@ -162,6 +172,21 @@ function AppHome() {
                 onClick={save}
               >
                 Save tiers
+              </s-button>
+            </s-stack>
+          </s-stack>
+        </s-section>
+      )}
+      {store && (
+        <s-section heading="Product page">
+          <s-stack gap="base">
+            <s-paragraph>
+              Buyers see the tiers and their unit price in the Volume tiers block. Add it to the
+              product template, move it next to the price, and save the theme.
+            </s-paragraph>
+            <s-stack direction="inline">
+              <s-button href={blockLink(store.apiKey)} target="_blank">
+                Add the block to the theme
               </s-button>
             </s-stack>
           </s-stack>

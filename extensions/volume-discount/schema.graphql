@@ -1,4 +1,4 @@
-# api_version: 2026-07
+# api_version: 2026-10
 
 schema {
   query: Input
@@ -301,7 +301,7 @@ Information about a delivery option that's available for an item in a cart. Deli
 ways that customers can choose to have their orders shipped. Examples include express shipping or standard
 shipping.
 """
-type CartDeliveryOption {
+type CartDeliveryOption implements HasMetafields {
   """
   A unique identifier that represents the delivery option offered to customers.
   For example, `Canada Post Expedited`.
@@ -333,6 +333,29 @@ type CartDeliveryOption {
   For example, `standard-shipping`.
   """
   handle: Handle!
+
+  """
+  A [custom field](https://shopify.dev/docs/apps/build/custom-data) that stores additional information
+  about a Shopify resource, such as products, orders, and
+  [many more](https://shopify.dev/docs/api/admin-graphql/latest/enums/MetafieldOwnerType).
+  Using [metafields with Shopify Functions](https://shopify.dev/docs/apps/build/functions/input-output/metafields-for-input-queries)
+  enables you to customize the checkout experience.
+  """
+  metafield(
+    """
+    The unique identifier for the metafield within its namespace. A metafield is composed of a
+    namespace and a key, in the format `namespace.key`.
+    """
+    key: String!
+
+    """
+    A category that organizes a group of metafields. Namespaces are used to prevent naming conflicts
+    between different apps or different parts of the same app. If omitted, then the
+    [app-reserved namespace](https://shopify.dev/docs/apps/build/custom-data/ownership)
+    is used.
+    """
+    namespace: String
+  ): Metafield
 
   """
   The name of the delivery option that displays to customers. The title is used to construct the delivery
@@ -453,7 +476,8 @@ type CartLineCost {
   subtotalAmount: MoneyV2!
 
   """
-  The total cost of items in a cart.
+  The total cost of items in a cart, after any line-level discounts included in the function's input.
+  Order-level discounts aren't subtracted.
   """
   totalAmount: MoneyV2!
 }
@@ -2057,7 +2081,7 @@ enum CurrencyCode {
   """
   Netherlands Antillean Guilder.
   """
-  ANG
+  ANG @deprecated(reason: "Use `XCG` instead.")
 
   """
   Angolan Kwanza (AOA).
@@ -2815,6 +2839,11 @@ enum CurrencyCode {
   XCD
 
   """
+  Caribbean Guilder (XCG).
+  """
+  XCG
+
+  """
   West African CFA franc (XOF).
   """
   XOF
@@ -2892,6 +2921,11 @@ type Customer implements HasMetafields {
   The amount is converted from the shop's currency to the currency of the cart using a market rate.
   """
   amountSpent: MoneyV2!
+
+  """
+  The date and time ([ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601)) at which the customer was created in Shopify.
+  """
+  createdAt: DateTime!
 
   """
   The full name of the customer, based on the values for `firstName` and `lastName`.
@@ -2982,7 +3016,7 @@ scalar Date
 """
 Represents an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)-encoded date and time string.
 For example, 3:50 pm on September 7, 2019 in the time zone of UTC (Coordinated Universal Time) is
-represented as `"2019-09-07T15:50:00Z`".
+represented as `"2019-09-07T15:50:00Z"` or `"2019-09-07T15:50:00.123456789Z"`.
 """
 scalar DateTime
 
@@ -3022,7 +3056,7 @@ type DeliverableCartLine {
   ): Attribute
 
   """
-  The ID of the cart line.
+  The ID of the deliverable line.
   """
   id: ID!
 
@@ -3424,9 +3458,12 @@ type EnteredDiscountCode {
   code: String!
 
   """
-  Indicates whether the entered discount code can be rejected.
+  Always check this value before you reject the code. If you reject a code that
+  isn't rejectable, the Function result is invalid.
 
-  A discount code can't be rejected if it's associated with a discount that has already been applied to the cart.
+  This value is `false` when the Function is owned by a code discount. In a
+  delivery target, it's also `false` when the code already applied a product or
+  order discount.
   """
   rejectable: Boolean!
 }
@@ -3471,7 +3508,7 @@ input FixedAmount {
 }
 
 """
-A function-scoped handle to a refer a resource.
+A function-scoped handle to refer to a resource.
 The Handle type appears in a JSON response as a String, but it is not intended to be human-readable.
 Example value: `"10079785100"`
 """
@@ -3685,7 +3722,7 @@ type Input {
   Function](https://shopify.dev/docs/apps/build/functions). Discounts are a way
   for merchants to promote sales and special offers, or as customer loyalty
   rewards. A single discount can be automatic or code-based, and can be applied
-  to a cart lines, orders, and delivery.
+  to cart lines, orders, and delivery.
   """
   discount: Discount!
 
@@ -3813,7 +3850,7 @@ enum LanguageCode {
   BM
 
   """
-  Bangla.
+  Bengali.
   """
   BN
 
@@ -4338,7 +4375,7 @@ enum LanguageCode {
   SQ
 
   """
-  Serbian.
+  Serbian (Latin).
   """
   SR
 
@@ -4498,7 +4535,7 @@ type LocalTime {
   """
   dateTimeBefore(
     """
-    The date and time to compare against, assumed to be in the timezone of the parent timezone.
+    The date and time to compare against, assumed to be in the timezone of the parent object.
     """
     dateTime: DateTimeWithoutTimezone!
   ): Boolean!
@@ -4508,12 +4545,12 @@ type LocalTime {
   """
   dateTimeBetween(
     """
-    The upper bound time to compare against, assumed to be in the timezone of the parent timezone.
+    The upper bound time to compare against, assumed to be in the timezone of the parent object.
     """
     endDateTime: DateTimeWithoutTimezone!
 
     """
-    The lower bound time to compare against, assumed to be in the timezone of the parent timezone.
+    The lower bound time to compare against, assumed to be in the timezone of the parent object.
     """
     startDateTime: DateTimeWithoutTimezone!
   ): Boolean!
@@ -4523,7 +4560,7 @@ type LocalTime {
   """
   timeAfter(
     """
-    The time to compare against, assumed to be in the timezone of the parent timezone.
+    The time to compare against, assumed to be in the timezone of the parent object.
     """
     time: TimeWithoutTimezone!
   ): Boolean!
@@ -4533,7 +4570,7 @@ type LocalTime {
   """
   timeBefore(
     """
-    The time to compare against, assumed to be in the timezone of the parent timezone.
+    The time to compare against, assumed to be in the timezone of the parent object.
     """
     time: TimeWithoutTimezone!
   ): Boolean!
@@ -4543,12 +4580,12 @@ type LocalTime {
   """
   timeBetween(
     """
-    The upper bound time to compare against, assumed to be in the timezone of the parent timezone.
+    The upper bound time to compare against, assumed to be in the timezone of the parent object.
     """
     endTime: TimeWithoutTimezone!
 
     """
-    The lower bound time to compare against, assumed to be in the timezone of the parent timezone.
+    The lower bound time to compare against, assumed to be in the timezone of the parent object.
     """
     startTime: TimeWithoutTimezone!
   ): Boolean!
@@ -4575,7 +4612,8 @@ type Localization {
   language: Language!
 
   """
-  The market of the active localized experience.
+  The market that applies to the buyer's country. In cases where multiple
+  markets match, this returns the most-specific country region market.
   """
   market: Market! @deprecated(reason: "This `market` field will be removed in a future version of the API.")
 }
@@ -4956,7 +4994,8 @@ type MailingAddress {
   longitude: Float
 
   """
-  The market of the address.
+  The market that applies to the address's country. In cases where multiple
+  markets match, this returns the most-specific country region market.
   """
   market: Market @deprecated(reason: "This `market` field will be removed in a future version of the API.")
 
@@ -5174,7 +5213,7 @@ type MoneyV2 {
 
   """
   The three-letter currency code that represents a world currency used in a store. Currency codes
-  include standard [standard ISO 4217 codes](https://en.wikipedia.org/wiki/ISO_4217), legacy codes,
+  include [standard ISO 4217 codes](https://en.wikipedia.org/wiki/ISO_4217), legacy codes,
   and non-standard codes. For example, USD.
   """
   currencyCode: CurrencyCode!
@@ -5245,7 +5284,7 @@ input OrderDiscountCandidate {
   A notification on the **Cart** page informs customers about available
   discounts. If an automatic discount applies, the notification displays this
   message, such as "Save 20% on all t-shirts." If a discount code is entered,
-  the notification displays the code instead.
+  the notification displays the code instead. The message must be 255 characters or fewer.
   """
   message: String
 
@@ -5511,7 +5550,7 @@ input ProductDiscountCandidate {
   A notification on the **Cart** page informs customers about available
   discounts. If an automatic discount applies, the notification displays this
   message, such as "Save 20% on all t-shirts." If a discount code is entered,
-  the notification displays the code instead.
+  the notification displays the code instead. The message must be 255 characters or fewer.
   """
   message: String
 

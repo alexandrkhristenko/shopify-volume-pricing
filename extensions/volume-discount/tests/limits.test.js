@@ -31,6 +31,7 @@ const cart = (count, productOf) => ({
     })),
   },
   shop: { metafield: { jsonValue: tiersOf(0) } },
+  localization: { language: { isoCode: "PL" } },
   discount: { discountClasses: ["PRODUCT"] },
 });
 

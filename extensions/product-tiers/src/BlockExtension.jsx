@@ -129,7 +129,9 @@ function ProductTiers() {
           <s-button variant="primary" loading={status === 'saving'} onClick={save}>
             Save tiers
           </s-button>
-          {status === 'saved' && <s-text tone="success">Volume tiers saved.</s-text>}
+          <s-stack accessibilityRole="status">
+            {status === 'saved' && <s-text tone="success">Volume tiers saved.</s-text>}
+          </s-stack>
         </s-stack>
       </s-stack>
     </s-admin-block>
