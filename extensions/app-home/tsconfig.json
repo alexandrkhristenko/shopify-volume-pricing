@@ -3,6 +3,7 @@
     "jsx": "react-jsx",
     "jsxImportSource": "preact",
     "target": "ES2020",
+    "strict": true,
     "checkJs": true,
     "allowJs": true,
     "moduleResolution": "Bundler",

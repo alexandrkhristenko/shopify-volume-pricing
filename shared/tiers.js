@@ -49,6 +49,6 @@ export function parseStored(json) {
     Array.isArray(value) &&
     value.every((tier) => typeof tier?.min === 'number' && typeof tier?.pct === 'number');
   if (!wellTyped) return {rows: [], valid: false};
-  const rows = value.map(({min, pct}) => ({min: String(min), pct: String(pct)}));
+  const rows = value.map((/** @type {Tier} */ {min, pct}) => ({min: String(min), pct: String(pct)}));
   return {rows, valid: validateRows(rows).valid};
 }
