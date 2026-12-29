@@ -4,6 +4,8 @@
 
 A Shopify app for quantity discounts: buy more of one product, pay less for each unit. It has no server and no database. Everything runs on Shopify.
 
+[Watch the video](https://khrystenko.dev/shopify-apps#volume-pricing) (79 seconds, no sound).
+
 ![Product page with a tier table. The active tier and the unit price change with the quantity and the variant.](docs/images/storefront.gif)
 
 The table counts the units that are already in the cart. The cart and the checkout charge the price that the table shows:
