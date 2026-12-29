@@ -99,6 +99,10 @@ The tests need no Shopify account. They run the compiled function on carts with 
 - The table does not know whether the discount is active. If you pause the discount, remove the block too.
 - Custom apps that contain Functions work only on Shopify Plus and development stores. Apps from the Shopify App Store work on any plan.
 
+## Author
+
+Built by [Oleksandr Khrystenko](https://khrystenko.dev), senior web developer & team lead.
+
 ## License
 
 [MIT](LICENSE)
