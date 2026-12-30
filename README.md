@@ -1,6 +1,6 @@
 # Volume Pricing
 
-[![CI](https://github.com/alexandrkhristenko/shopify-volume-pricing/actions/workflows/ci.yml/badge.svg)](https://github.com/alexandrkhristenko/shopify-volume-pricing/actions/workflows/ci.yml)
+[![CI](https://github.com/oleksandr-khrystenko/shopify-volume-pricing/actions/workflows/ci.yml/badge.svg)](https://github.com/oleksandr-khrystenko/shopify-volume-pricing/actions/workflows/ci.yml)
 
 A Shopify app for quantity discounts: buy more of one product, pay less for each unit. It has no server and no database. Everything runs on Shopify.
 
@@ -62,7 +62,7 @@ You need:
 - a Shopify development store
 
 ```sh
-git clone https://github.com/alexandrkhristenko/shopify-volume-pricing.git
+git clone https://github.com/oleksandr-khrystenko/shopify-volume-pricing.git
 cd shopify-volume-pricing
 npm install
 ```
