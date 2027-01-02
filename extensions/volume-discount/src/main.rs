@@ -9,6 +9,7 @@ pub mod schema {
     #[query(
         "src/cart_lines_discounts_generate_run.graphql",
         custom_scalar_overrides = {
+            "Input.cart.buyerIdentity.purchasingCompany.company.metafield.jsonValue" => super::tiers::Tiers,
             "Input.shop.metafield.jsonValue" => super::tiers::Tiers,
             "Input.cart.lines.merchandise.product.metafield.jsonValue" => super::tiers::Tiers,
         }

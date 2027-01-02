@@ -154,7 +154,8 @@ function AppHome() {
           <s-stack gap="base">
             <s-paragraph>
               They apply to every product without its own tiers. Quantity adds up across the
-              variants of one product.
+              variants of one product. A company can have its own tiers: open it under Customers and
+              add the Company volume tiers block.
             </s-paragraph>
             <TierEditor
               rows={rows}

@@ -1,0 +1,12 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "t:name"
+handle = "company-tiers"
+type = "ui_extension"
+uid = "58e17330-6449-8419-625e-64b83f0b8c269ef7aeef"
+
+# Only 1 target can be specified for each Admin block extension
+[[extensions.targeting]]
+module = "./src/BlockExtension.jsx"
+target = "admin.company-details.block.render"

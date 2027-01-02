@@ -1,5 +1,14 @@
 query Input {
   cart {
+    buyerIdentity {
+      purchasingCompany {
+        company {
+          metafield(namespace: "$app", key: "tiers") {
+            jsonValue
+          }
+        }
+      }
+    }
     lines {
       id
       quantity

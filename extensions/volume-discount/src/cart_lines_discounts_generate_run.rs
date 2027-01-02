@@ -36,6 +36,12 @@ fn cart_lines_discounts_generate_run(
 
     let language = input.localization().language().iso_code();
     let default_tiers = input.shop().metafield().map(|m| m.json_value());
+    let company_tiers = input
+        .cart()
+        .buyer_identity()
+        .and_then(|buyer| buyer.purchasing_company())
+        .and_then(|purchasing| purchasing.company().metafield())
+        .map(|m| m.json_value());
 
     // Quantity counts across all variants of one product. The list keeps cart order,
     // the map finds a product without comparing it to every other one.
@@ -50,11 +56,14 @@ fn cart_lines_discounts_generate_run(
             continue;
         }
         let index = *group_index.entry(product.id().as_str()).or_insert_with(|| {
+            let product_tiers = product.metafield().map(|m| m.json_value());
             groups.push(ProductGroup {
-                // Product tiers replace the default tiers, even when the list is empty or invalid.
-                tiers: product
-                    .metafield()
-                    .map(|m| m.json_value())
+                // The first list that exists applies, even when it is empty or invalid.
+                // A product with the discount turned off stays off for companies too.
+                tiers: product_tiers
+                    .filter(|tiers| tiers.is_off())
+                    .or(company_tiers)
+                    .or(product_tiers)
                     .or(default_tiers),
                 quantity: 0,
                 line_ids: vec![],

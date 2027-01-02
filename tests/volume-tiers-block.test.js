@@ -34,7 +34,7 @@ const variant = (id, price, plans = {}) => ({
 const TIERS = [{min: 3, pct: 10}, {min: 5, pct: 20}];
 
 /** The block as the storefront gets it. */
-function render({tiers = TIERS, defaults, variants = [variant(1, 1000), variant(2, 2000)], selected} = {}) {
+function render({tiers = TIERS, defaults, company, variants = [variant(1, 1000), variant(2, 2000)], selected} = {}) {
   const metafield = (value) => (value === undefined ? undefined : {value});
   return liquid.parseAndRenderSync(template, {
     block: {
@@ -50,6 +50,7 @@ function render({tiers = TIERS, defaults, variants = [variant(1, 1000), variant(
         },
       },
     },
+    customer: company && {current_company: {metafields: {$app: {tiers: metafield(company.tiers)}}}},
     shop: {money_format: '{{amount}} zł', metafields: {$app: {default_tiers: metafield(defaults)}}},
     routes: {root_url: '/', cart_url: '/cart'},
     request: {design_mode: false},
@@ -77,6 +78,30 @@ describe('the tier rules in Liquid', () => {
   test('product tiers replace the default tiers', () => {
     expect(render({tiers: undefined, defaults: TIERS})).toContain('data-min="5"');
     expect(render({tiers: [], defaults: TIERS})).not.toContain('<volume-tiers');
+  });
+
+  // The same cases as in the company fixtures of the discount function.
+  test('company tiers replace product and default tiers', () => {
+    const company = {tiers: [{min: 4, pct: 30}]};
+    for (const tiers of [TIERS, undefined, [{min: 1, pct: 50}]]) {
+      const html = render({tiers, defaults: TIERS, company});
+      expect(html).toContain('data-min="4"');
+      expect(html).not.toContain('data-min="5"');
+    }
+  });
+
+  test('a product without a volume discount has none for companies too', () => {
+    expect(render({tiers: [], company: {tiers: TIERS}})).not.toContain('<volume-tiers');
+  });
+
+  test('an empty or invalid company list shows no table', () => {
+    for (const tiers of [[], [{min: 1, pct: 30}]]) {
+      expect(render({defaults: TIERS, company: {tiers}})).not.toContain('<volume-tiers');
+    }
+  });
+
+  test('a company without its own tiers sees the tiers of everyone', () => {
+    expect(render({company: {}})).toContain('data-min="5"');
   });
 });
 

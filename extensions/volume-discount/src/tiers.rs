@@ -11,16 +11,15 @@ pub struct Tier {
     pub pct: f64,
 }
 
-/// Tiers from a metafield. One invalid tier makes the whole list invalid,
-/// and an invalid list is empty: a wrong setting must never break the cart.
-#[derive(Default)]
-pub struct Tiers(Vec<Tier>);
+/// Tiers from a metafield. One invalid tier makes the whole list invalid, which is `None`.
+/// An invalid list gives no discount: a wrong setting must never break the cart.
+pub struct Tiers(Option<Vec<Tier>>);
 
 // Read directly from the input: building a generic JSON tree for every product
 // exceeds the instruction limit on large carts.
 impl Deserialize for Tiers {
     fn deserialize(value: &Value) -> Result<Self, Error> {
-        Ok(Self(parse(value).unwrap_or_default()))
+        Ok(Self(parse(value)))
     }
 }
 
@@ -55,10 +54,16 @@ fn parse_tier(value: &Value, min_key: InternedStringId, pct_key: InternedStringI
 }
 
 impl Tiers {
+    /// A valid list without tiers turns the discount off.
+    pub fn is_off(&self) -> bool {
+        self.0.as_ref().is_some_and(Vec::is_empty)
+    }
+
     /// The tier with the highest minimum that the quantity reaches.
     pub fn active(&self, quantity: i32) -> Option<Tier> {
         self.0
             .iter()
+            .flatten()
             .filter(|tier| tier.min <= quantity)
             .max_by_key(|tier| tier.min)
             .copied()

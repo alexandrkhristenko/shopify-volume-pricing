@@ -1,0 +1,11 @@
+{
+  "name": "company-tiers",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "dependencies": {
+    "@preact/signals": "^2.3.0",
+    "@shopify/ui-extensions": "2026.10.x",
+    "preact": "^10.10.x"
+  }
+}

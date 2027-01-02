@@ -18,10 +18,13 @@ The table counts the units that are already in the cart. The cart and the checko
 flowchart LR
   home[App home page] -->|default tiers| shop[(Shop metafield)]
   block[Block on the product page in the admin] -->|product tiers| product[(Product metafield)]
+  b2b[Block on the company page in the admin] -->|company tiers| company[(Company metafield)]
   shop --> function[Discount Function]
   product --> function
+  company --> function
   shop --> table[Tier table in the theme]
   product --> table
+  company --> table
   function --> cart[Cart and checkout]
 ```
 
@@ -30,6 +33,7 @@ flowchart LR
 | [`volume-discount`](extensions/volume-discount) | Calculates the discount in the cart and at checkout | Shopify Functions, Rust |
 | [`app-home`](extensions/app-home) | Edits the default tiers and creates the discount | Admin UI extension, Preact |
 | [`product-tiers`](extensions/product-tiers) | Edits the tiers of one product | Admin UI extension, Preact |
+| [`company-tiers`](extensions/company-tiers) | Edits the tiers of one company (B2B) | Admin UI extension, Preact |
 | [`volume-pricing-block`](extensions/volume-pricing-block) | Shows the tiers and the unit price to buyers | Theme app extension, Liquid, plain JavaScript |
 
 ### Default tiers
@@ -41,6 +45,10 @@ flowchart LR
 A product can use the default tiers, its own tiers, or no volume discount.
 
 ![Block on the product page in the admin with two tiers](docs/images/product-tiers.png)
+
+### Tiers of one company (B2B)
+
+A company can use the same tiers as other customers, its own tiers, or no volume discount. Its own tiers replace the product tiers and the default tiers. A product without a volume discount stays without one.
 
 ## Decisions
 
@@ -77,7 +85,8 @@ Then, in the admin of your store:
 
 1. Open **Volume Pricing**, set the default tiers and click **Create discount**.
 2. Open a product and add the **Volume tiers** block to set tiers for that product.
-3. In **Volume Pricing**, click **Add the block to the theme**, move the block next to the price and save the theme.
+3. For B2B, open a company and add the **Company volume tiers** block to set tiers for that company.
+4. In **Volume Pricing**, click **Add the block to the theme**, move the block next to the price and save the theme.
 
 ## Test
 
@@ -92,7 +101,8 @@ The tests need no Shopify account. They run the compiled function on carts with 
 ## Limitations
 
 - Discounts are percentages only. There are no fixed prices.
-- Tiers are the same for every customer.
+- Only companies can have their own tiers, not single customers or company locations.
+- The table does not show the quantity price breaks of a B2B catalog. They are a separate feature of Shopify.
 - On a subscription, only the first order gets the volume discount. This is the default of Shopify for automatic discounts.
 - Buyers see the texts in English, Polish or German. Other languages show English.
 - Gift cards never get a volume discount.

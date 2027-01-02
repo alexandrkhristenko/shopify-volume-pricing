@@ -1,10 +1,18 @@
 {%- liquid
   assign product = block.settings.product
   assign own_tiers = product.metafields['$app'].tiers
-  if own_tiers == null
-    assign tiers = shop.metafields['$app'].default_tiers.value
-  else
+  assign company_tiers = customer.current_company.metafields['$app'].tiers
+  assign own_json = own_tiers.value | json
+  # Same order as in the discount function. A product with an empty list has no volume discount,
+  # also for companies. Otherwise the first list that exists applies: company, product, default.
+  if own_tiers != null and own_json == '[]'
     assign tiers = own_tiers.value
+  elsif company_tiers != null
+    assign tiers = company_tiers.value
+  elsif own_tiers != null
+    assign tiers = own_tiers.value
+  else
+    assign tiers = shop.metafields['$app'].default_tiers.value
   endif
 
   # Same rules as extensions/volume-discount/src/tiers.rs: one invalid tier makes the list invalid.
